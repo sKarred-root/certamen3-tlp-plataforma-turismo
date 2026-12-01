@@ -20,4 +20,5 @@ from experiencia import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("experiencias/", views.catalogo_view, name="catalogo"),
 ]
