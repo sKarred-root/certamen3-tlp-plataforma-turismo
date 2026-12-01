@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Categoria, Experiencia
+import API_control
 
 # Create your views here.
 def inicio_view(request): #index.html
@@ -18,5 +19,6 @@ def detalle_view(request, pk):
     experiencia = get_object_or_404(Experiencia, pk=pk, publicada=True)
     contexto = {
         "experiencia": experiencia,
+        "data": API_control.obtener_pronostico(experiencia)
     }
     return render(request, "experiencia/detalle.html", contexto)
