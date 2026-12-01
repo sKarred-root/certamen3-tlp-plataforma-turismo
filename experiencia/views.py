@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Categoria, Experiencia
-import API_control
+from experiencia import API_control
 
 # Create your views here.
 def inicio_view(request): #index.html
