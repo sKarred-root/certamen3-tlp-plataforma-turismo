@@ -1,0 +1,45 @@
+{% extends "experiencia/base.html" %}
+{% block title %}Catálogo de Experiencias{% endblock %}
+{% block content %}
+
+    <h1>Catalogo de Experiencias</h1>
+
+    <h2>Categorias</h2>
+    <ul>
+        {% for cat in categorias %}     <!--Recorre las categorias-->
+            <li>{{ cat.nombre }}</li>   <!--imprime el nombre de la categoria-->
+        {% empty %}                     <!--En caso de que categoria este vacía-->
+            <li>No hay categorias registradas</li>
+        {% endfor %}
+    </ul>
+
+    <h2> Experiencias publicadas</h2>
+    {% for exp in experiencias %}   <!--Recorre experiencias-->
+        <article>                   <!--Agrupar info en la misma experiencia-->
+            <h3>{{ exp.nombre }}</h3>   <!--Muestra nombre de la experiencia como titulo-->
+
+            <!--Imprimen campos del modelo "Experiencia"-->
+            <p><strong>Ubicación:</strong> {{ exp.ubicacion }}</p>
+            <p><strong>Descripción:</strong> {{ exp.descripcion }}</p>
+            <p><strong>Fecha:</strong> {{ exp.fecha }}</p>
+            <p><strong>Duración:</strong> {{ exp.duracion_horas }} horas</p>
+            <p><strong>Precio por persona:</strong> ${{ exp.precio_por_persona }}</p> <!--El "$" es texto que acompaña el numero-->
+            <p><strong>Capacidad máxima:</strong> {{ exp.capacidad_max }}</p>
+
+            <p>
+                <strong>Estado:</strong>    <!--Experiencia proxima o pasada-->
+                {% if exp.es_futura %}      <!--Evalua con @property es_futura-->
+                    Próxima                 <!--Si devuelve "True" imprime proxima-->
+                {% else %}
+                    Pasada                  <!--Si devuelve "False" imprime pasada-->
+                {% endif %}
+            </p>
+            {% if exp.imagen %} <!--Comprueba si hay url de imagen-->
+                <p><img src="{{ exp.imagen }}" alt="{{ exp.nombre}}" width="250"></p>
+            {% endif %}
+        </article>
+        <hr>
+    {% empty %}     <!--En caso de no tener ninguna experiencia publicada muestra el mensaje-->
+        <p>No hay experiencias publicadas por ahora</p>
+    {% endfor %}
+{% endblock %}   

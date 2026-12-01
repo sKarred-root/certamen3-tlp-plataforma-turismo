@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Agencia de Turismo{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <!--Botones del navbar-->
+            <a href="{% url 'index' %}">Inicio</a>
+            <a href="{% url 'catalogo' %}">Catalogo</a>
+            <a href="/admin/">Iniciar Sesion</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}
+        <!--Contenido dependiendo la pagina-->
+        {% endblock %}
+    </main>
+
+    <!--Pie de pagina-->
+    <footer>
+        <hr>
+        <p>Agencia de Experiencias Turisticas</p>
+    </footer>
+
+</body>
+</html>
