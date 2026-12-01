@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .models import Categoria, Experiencia
 
 # Create your views here.
@@ -13,3 +13,10 @@ def catalogo_view(request):
         "categorias": categorias,
     }
     return render(request, "experiencia/catalogo.html", contexto) #Se muestra en catalogo.html, contexto son los datos que se usaran en el html
+
+def detalle_view(request, pk):
+    experiencia = get_object_or_404(Experiencia, pk=pk, publicada=True)
+    contexto = {
+        "experiencia": experiencia,
+    }
+    return render(request, "experiencia/detalle.html", contexto)

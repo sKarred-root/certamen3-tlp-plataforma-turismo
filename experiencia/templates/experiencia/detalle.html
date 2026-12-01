@@ -1,0 +1,43 @@
+{% extends "experiencia/base.html" %}
+{% block title %}Catálogo de Experiencias{% endblock %}
+{% block content %}
+
+    <p><a href="{% url 'catalogo' %}">← Volver al catálogo</a></p>
+
+    <article>
+        <h1>{{ experiencia.nombre }}</h1>
+        {% if experiencia.imagen %}
+            <p><img src="{{ experiencia.imagen }}" alt="{{ experiencia.nombre }}" width="400"></p>
+        {% endif %}
+        <p>
+            <strong>Estado:</strong>
+            {% if experiencia.es_futura%}
+                Proxima
+            {% else %}
+                Pasada
+            {% endif %}
+        </p>
+            <h2>Descripción</h2>
+            <p>{{ experiencia.descripcion }}</p>
+
+            <h2>Datos</h2>
+            <ul>
+                <li><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</li>
+                <li><strong>Fecha:</strong> {{ experiencia.fecha }}</li>
+                <li><strong>Duración:</strong> {{ experiencia.duracion_horas }} horas</li>
+                <li><strong>Precio por persona:</strong> ${{ experiencia.precio_por_persona }}</li>
+                <li><strong>Capacidad máxima:</strong> {{ experiencia.capacidad_max }} personas</li>
+                <li><strong>Coordenadas:</strong> {{ experiencia.latitud }}, {{ experiencia.longitud }}</li>
+            </ul>
+
+            <h2>Categorias</h2>
+            <ul>
+                {% for cat in experiencia.categorias.all %}
+                    <li>{{ cat.nombre }}</li>
+                {% empty %}
+                    <li>Sin categorias</li>
+                {% endfor %}
+            </ul>
+    </article>
+
+{% endblock %}  

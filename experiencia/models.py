@@ -36,7 +36,7 @@ class Experiencia(models.Model):
     publicada = models.BooleanField(default = False) 
         #default = False -> la experiencia nueva parte sin publicar hasta que se active
         
-    categorias = models.ManyToManyField(Categoria, related_name="experiencias", blank=True) 
+    categorias = models.ManyToManyField(Categoria, related_name="experiencias", blank=True, help_text="MANTENER PRESIONADO CTRL PARA SELECCIONAR/") 
         #related_name="experiencias" ->permite consultar desde una categoría sus experiencias asociadas
         #blank=True ->permite crear una experiencia sin asignarle categorías todavía
     
