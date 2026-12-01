@@ -2,8 +2,10 @@ import requests
 from models import Experiencia
 
 def obtener_pronostico(E: Experiencia): # Retorna un diccionario con la información necesaria.
+    # Endpoint que conecta a la página "Open Meteo" para revisar el clima
     url = "https://open-meteo.com/"
 
+    # Códigos del clima, La API retorna "weather_code", un código que se traduce en un clima.
     WMO_CODES = {
         0: "Cielo despejado",
         1: "Mayormente despejado",
@@ -35,6 +37,7 @@ def obtener_pronostico(E: Experiencia): # Retorna un diccionario con la informac
         99: "Tormenta eléctrica con granizo fuerte"
     }
     
+    # Los parámetros que queremos recibir de la página.
     parametros = {
         "latitude": E.latitud,
         "longitude": E.longitud,
@@ -47,9 +50,10 @@ def obtener_pronostico(E: Experiencia): # Retorna un diccionario con la informac
         "forecast_days": 14
     }
     
+    # Obteniendo información de la API
     response = requests.get(url, params=parametros)
     response.raise_for_status()
     datos = response.json()
     
-    return datos["daily"]
+    return datos["daily"] # Retorna en una lista la información de los 14 días que siguen.
     
