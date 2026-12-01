@@ -2,25 +2,25 @@
 {% block title %}Catálogo de Experiencias{% endblock %}
 {% block content %}
 
-    <p><a href="{% url 'catalogo' %}">← Volver al catálogo</a></p>
+    <p><a href="{% url 'catalogo' %}">Volver al catálogo</a></p>
 
     <article>
-        <h1>{{ experiencia.nombre }}</h1>
-        {% if experiencia.imagen %}
+        <h1>{{ experiencia.nombre }}</h1>       <!--Mostrar nombre de experiencia-->
+        {% if experiencia.imagen %}             <!--Mostrar imagen de la experiencia-->
             <p><img src="{{ experiencia.imagen }}" alt="{{ experiencia.nombre }}" width="400"></p>
         {% endif %}
         <p>
-            <strong>Estado:</strong>
+            <strong>Estado:</strong>        <!--Revisar si la experiencia es proxima o si ya pasó-->
             {% if experiencia.es_futura%}
                 Proxima
             {% else %}
                 Pasada
             {% endif %}
         </p>
-            <h2>Descripción</h2>
+            <h2>Descripción</h2>                <!--Mostrar descripción-->
             <p>{{ experiencia.descripcion }}</p>
 
-            <h2>Datos</h2>
+            <h2>Datos</h2>      <!--Mostrar datos de la Experiencia-->
             <ul>
                 <li><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</li>
                 <li><strong>Fecha:</strong> {{ experiencia.fecha }}</li>
@@ -30,7 +30,7 @@
                 <li><strong>Coordenadas:</strong> {{ experiencia.latitud }}, {{ experiencia.longitud }}</li>
             </ul>
 
-            <h2>Categorias</h2>
+            <h2>Categorias</h2> <!--Mostrar Categorias de la experiencia-->
             <ul>
                 {% for cat in experiencia.categorias.all %}
                     <li>{{ cat.nombre }}</li>

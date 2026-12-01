@@ -20,7 +20,7 @@
                 <a href="{% url 'detalle' exp.pk %}">{{ exp.nombre }}</a>
             </h3> 
 
-            {% if exp.imagen %}
+            {% if exp.imagen %}     <!--Verifica si hay una imagen para mostrarla-->
                 <p><img src="{{ exp.imagen }}" alt="{{ exp.nombre }}" width="250"></p>
             {% endif %}
 
@@ -37,10 +37,10 @@
                     Pasada                  <!--Si devuelve "False" imprime pasada-->
                 {% endif %}
             </p>
-            <p><a href="{% url 'detalle' exp.pk %}">Ver detalle</a></p>
+            <p><a href="{% url 'detalle' exp.pk %}">Ver detalle</a></p> <!--Redirige al detalle de la experiencia-->
         </article>
         <hr>
     {% empty %}
-        <p>No hay experiencias publicadas por ahora</p>
+        <p>No hay experiencias publicadas por ahora</p> <!--Mensaje por si no hay experiencias-->
     {% endfor %}
 {% endblock %}
