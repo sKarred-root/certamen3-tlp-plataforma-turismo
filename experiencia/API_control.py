@@ -39,21 +39,35 @@ WMO_CODES = {
 def obtener_pronostico(E: Experiencia): # Retorna un diccionario con la información necesaria.
 # Los parámetros que queremos recibir de la página.
     parametros = {
-        "latitude": E.latitud,
+        "latitude": E.latitud,     # Las coordenadas definen de qué lugar tomamos la info del pronóstico
         "longitude": E.longitud,
-        "daily": [
-            "weather_code",
-            "temperature_2m_max",
-            "temperature_2m_min",
+        "daily": [                 # Información por día.
+            "weather_code",        # Indica si el estado del clima.
+            "temperature_2m_max",  # La temperatura mínima.
+            "temperature_2m_min",  # La temperatura máxima
         ],
-        "timezone": "auto",
-        "forecast_days": 14,
-        "timeout": 5
+        "timezone": "auto",        # Detecta la zona horaria automáticamente.
+        "forecast_days": 14,       # Indica que queremos lossiguieentes 14 días.
+        "timeout": 5               # Para que no se quede trabado.
     }
     
     # Obteniendo información de la API
-    response = requests.get(url, params=parametros)
-    response.raise_for_status()
-    datos = response.json()
+    response = requests.get(url, params=parametros)  # Obtiene la info de la API con los parámetros que necesitamos.
+    response.raise_for_status()                      # En caso de que no encuentre la información, lanza error.
+    datos = response.json()                          # Extraer la info como diccionario. datos["daily"] = {"time" : [*14 elementos*], "weather_code" : [*14 elementos*]}
     
-    return datos["daily"] # Retorna en una lista la información de los 14 días que siguen.
+    info = datos["daily"]
+    
+    lista = []
+    cantElementos = len(info["time"])
+    for i in range(cantElementos):
+        lista.append([])
+    for dato in info:
+        cont = 0
+        for elem in info[dato]:
+            if dato == "weather_code":
+                lista[cont].append(WMO_CODES[int(elem)])
+            else:
+                lista[cont].append(elem)
+            cont += 1
+    return lista  # Retorna listas de sublistas con el siguiente formato [[fecha, clima, tMax, tMin]]
