@@ -1,0 +1,258 @@
+
+/* ==============================
+   mmm paletas
+================================= */
+
+:root {
+    --azul-marino: #102B46;
+    --azul-principal: #19466B;
+    --azul-secundario: #34749D;
+    --azul-claro: #EAF2F8;
+    --blanco: #FFFFFF;
+    --gris: #6C7782;
+    --gris-claro: #E5E9ED;
+}
+
+
+/* ==============================
+   base:
+================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--blanco);
+    color: var(--azul-marino);
+    margin: 0;
+}
+
+
+/* ==============================
+   navbar superior (del login, ayuda, etc)
+================================= */
+
+.topbar {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--gris-claro);
+    padding: 15px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--azul-marino);
+    text-decoration: none;
+
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand i {
+    font-size: 27px;
+    color: var(--azul-secundario);
+}
+
+.brand strong {
+    font-weight: 700;
+}
+
+
+/* Opciones superiores */
+
+.topbar-options {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--gris);
+    text-decoration: none;
+
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.topbar-link i {
+    font-size: 17px;
+}
+
+.topbar-link:hover {
+    color: var(--azul-secundario);
+}
+
+.logout-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* ==============================
+navbar principal
+================================= */
+
+.main-navbar {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--gris-claro);
+    padding: 8px 0;
+}
+
+.main-navbar .navbar-nav {
+    gap: 45px;
+}
+
+.main-navbar .nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--azul-marino);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 8px 12px;
+
+    transition: color 0.2s ease;
+}
+
+.main-navbar .nav-link i {
+    font-size: 21px;
+}
+
+.main-navbar .nav-link:hover {
+    color: var(--azul-secundario);
+}
+
+
+/* Botón menú responsive */
+
+.main-navbar .navbar-toggler {
+    border-color: var(--gris-claro);
+}
+
+.main-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.15rem rgba(52, 116, 157, 0.25);
+}
+
+
+/* ==============================
+   CONTENIDO PRINCIPAL
+================================= */
+
+main {
+    min-height: 65vh;
+}
+
+
+/* ==============================
+footer
+================================= */
+
+.main-footer {
+    background-color: var(--azul-marino);
+    color: var(--blanco);
+
+    padding: 35px 0;
+    margin-top: 50px;
+}
+
+.footer-brand {
+    color: var(--blanco);
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer-brand i {
+    margin-right: 8px;
+    color: #8FC3E3;
+}
+
+.footer-description {
+    color: #C4D1DC;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.footer-copy {
+    color: #C4D1DC;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* ==============================
+tamaños cokets
+================================= */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        padding: 12px 0;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .brand i {
+        font-size: 22px;
+    }
+
+    .topbar-options {
+        gap: 12px;
+    }
+
+    .topbar-link {
+        font-size: 12px;
+    }
+
+    .topbar-link i {
+        font-size: 16px;
+    }
+
+    .main-navbar .navbar-nav {
+        gap: 5px;
+        padding-top: 15px;
+    }
+
+    .main-navbar .nav-link {
+        flex-direction: row;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .main-footer {
+        text-align: center;
+    }
+
+    .footer-copy {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .topbar .container {
+        flex-direction: column;
+    }
+
+    .topbar-options {
+        margin-top: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}
