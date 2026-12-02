@@ -1,7 +1,7 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from .models import Categoria, Experiencia, Reserva
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, get_object_or_404, redirect    #get_object_or_404: busca un registro en la base de datos si no existe, muestra error 404, redirect: envía al usuario a otra URL
+from .models import Categoria, Experiencia, Reserva                     
+from django.contrib import messages                                 #guarda avisos temporales de éxito o error
+from django.contrib.auth.decorators import login_required           #sirve para exigir que el usuario haya iniciado sesion
 
 from experiencia import API_control
 from rest_framework import viewsets, permissions
@@ -21,7 +21,7 @@ def catalogo_view(request):
     return render(request, "experiencia/catalogo.html", contexto) #Se muestra en catalogo.html, contexto son los datos que se usaran en el html
 
 def detalle_view(request, pk):
-    experiencia = get_object_or_404(Experiencia, pk=pk, publicada=True)
+    experiencia = get_object_or_404(Experiencia, pk=pk, publicada=True) #Busca la experiencia con ese pk, solo si esta publicada
     
     if request.method == "POST":                #Procesa el envío del formulario de reserva cuando llega una petición POST
         if not request.user.is_authenticated:   #No se puede reservar si el usuario no ha iniciado sesión
@@ -32,22 +32,22 @@ def detalle_view(request, pk):
             messages.error(request, "No se pueden reservar en experiencias expiradas")
             return redirect("detalle", pk=experiencia.pk)
         
-        valor = request.POST.get("cantidad_participantes", "")
+        valor = request.POST.get("cantidad_participantes", "")  #Obtiene la cantidad ingresada y verifica que solo contenga dígitos positivos
         
-        if not valor.isdigit():
+        if not valor.isdigit():             #Verifica que se ingrese un valor valido (numero entero positivo)
             messages.error(request, "Ingresa una cantidad válida de participantes.")
             return redirect("detalle", pk=experiencia.pk)
         
-        cantidad = int(valor)
+        cantidad = int(valor)   #Guarda la cantidad de participantes para hacer calculos
         
-        if cantidad <= 0:
+        if cantidad <= 0:                                #verificar si ingreso uina cantidad valida (mayor o igual a cero)
             messages.error(request, "La cantidad de participantes debe ser mayor que cero")
-        elif cantidad > experiencia.cupos_disponibles:
+        elif cantidad > experiencia.cupos_disponibles:   #verificar si ingreso uina cantidad valida (que no sobrepase los cupos)
             messages.error(request, f"No hay suficientes cupos. Disponibles: {experiencia.cupos_disponibles}.",)
     
         else:
-            costo_total = experiencia.precio_por_persona * cantidad
-            Reserva.objects.create(
+            costo_total = experiencia.precio_por_persona * cantidad #sacar el valor total por cantidad de personas
+            Reserva.objects.create(     #guarda todo en una nueva fila en la tabla Reserva con el cliente 
                 cliente=request.user,
                 experiencia=experiencia,
                 cantidad_participantes=cantidad,
@@ -56,25 +56,25 @@ def detalle_view(request, pk):
             messages.success(request, "Reserva realizada con éxito")
             return redirect("reservas")
         
-    contexto = {
+    contexto = {                #muestra la ficha completa de la experiencia, el pronóstico y los mensajes generados
         "experiencia": experiencia,
         "data": API_control.obtener_pronostico(experiencia)
     }
     return render(request, "experiencia/detalle.html", contexto)
 
-@login_required
+@login_required     #exige sesión iniciada para ver la lista de reservas
 def reservas_view(request):
-    reservas = Reserva.objects.filter(cliente=request.user)
+    reservas = Reserva.objects.filter(cliente=request.user)  #trae solo las reservas cuyo cliente sea el usuario actualmente autenticado
     return render(request, "experiencia/reservas.html", {"reservas": reservas})
 
-@login_required
+@login_required     #exige sesion iniciada para cancelar reserva
 def cancelar_reserva_view(request, pk):
-    if request.method == "POST":
-        reserva = get_object_or_404(Reserva, pk=pk, cliente=request.user)
-        if not reserva.cancelada:
+    if request.method == "POST":    #solo procesa la cancelación si viene por POST
+        reserva = get_object_or_404(Reserva, pk=pk, cliente=request.user)   #busca la reserva con pk que pertenezca a request.user, si no existe o es de otro usuario error 404.
+        if not reserva.cancelada:   #si la reserva no esta cancelada la marca como True (se liberan cupos)
             reserva.cancelada = True
-            reserva.save()
-            messages.success(request, "Reserva cancelada")
+            reserva.save()          #guarda el cambio
+            messages.success(request, "Reserva cancelada")  #mensaje de exito
     return redirect("reservas")
 
 
