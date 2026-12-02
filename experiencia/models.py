@@ -1,5 +1,7 @@
 from django.db import models
+from django.conf import settings
 from django.utils import timezone
+from django.db.models import Sum
 
 # Create your models here.
 class Categoria(models.Model):
@@ -62,3 +64,35 @@ class Experiencia(models.Model):
     @property
     def es_futura(self):
         return self.fecha > timezone.now()
+    
+    #Verificar cupos disponibles
+    @property
+    def cupos_disponibles(self):
+        ocupados = (self.reservas.filter(cancelada=False).aggregate(        #Cantidad de cupos tomados, busca en Reservas cuales no estan canceladas
+                    total=Sum("cantidad_participantes")                     #le pide a la base de datos que sume el campo cantidad_participantes de esas reservas filtradas 
+                    )["total"] or 0)                                        # Guarda la suma bajo la clave "total" (extrae el valor numerico) y devuelve un diccionario. "or 0:" si el resultado anterior fue None lo reemplaza por 0
+        
+        disponibles = self.capacidad_max - ocupados             #Resta los cupos ocupados a la capacidad máxima de la experiencia para obtener los cupos libres
+        return disponibles if disponibles > 0 else 0            #Devuelve disponibles si es mayor que cero, si por algún motivo da negativo o cero devuelve 0 para nunca mostrar cupos negativos.
+        
+class Reserva(models.Model):
+    cliente = models.ForeignKey(settings.AUTH_USER_MODEL,                   #Apunta al modelo de usuario activo
+                                on_delete=models.CASCADE,                   #Si se elimina ese usuario en el Admin, también se eliminan sus reservas.
+                                related_name="reservas")                    #Permite acceder desde un usuario a sus reservas usando usuario.reservas.all()
+    experiencia = models.ForeignKey(Experiencia, 
+                                    on_delete=models.CASCADE,       #Si se borra la experiencia, se borran las reservas asociadas a ella.
+                                    related_name="reservas")        #Permite hacer experiencia.reservas.all() o self.reservas.filter() desde la experiencia.
+    
+    cantidad_participantes = models.PositiveIntegerField()
+    costo_total = models.PositiveIntegerField()
+    cancelada = models.BooleanField(default=False)              #Indica si la reserva fue cancelada (True) o sigue activa (False), por defecto nace activa (False).
+    fecha_reserva = models.DateTimeField(auto_now_add=True)     #Guarda automáticamente la fecha y hora exacta en que se crea la reserva
+    
+    #Ordena las reservas de la más reciente a la más antigua por defecto
+    class Meta:
+        ordering = ["-fecha_reserva"]
+    
+    #Define cómo se muestra cada reserva como texto
+    def __str__(self):
+        estado = "Cancelada" if self.cancelada else "Activa"                        #Elige el texto "Cancelada" si self.cancelada es True, o "Activa" si es False
+        return f"{self.cliente.username} - {self.experiencia.nombre} ({estado})"    #Texto final con el nombre de usuario del cliente, el nombre de la experiencia y su estado entre parentesis

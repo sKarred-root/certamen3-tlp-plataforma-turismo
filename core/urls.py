@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from experiencia import views 
+from django.contrib.auth import views as auth_views 
 from rest_framework.routers import DefaultRouter
 from experiencia.views import ExperienciaViewSet
 
@@ -32,5 +33,10 @@ urlpatterns = [
     path("", views.inicio_view, name="index"),                          #Inicio
     path("experiencias/", views.catalogo_view, name="catalogo"),        #Catalogo
     path("experiencias/<int:pk>/", views.detalle_view, name="detalle"), #Detalle
-    path("api/", include(router.urls))                                  #API
+    path("reservas/", views.reservas_view, name="reservas"),            # Mostrar las reservas del cliente autenticado
+    path("reservas/<int:pk>/cancelar/", views.cancelar_reserva_view, name="cancelar_reserva"),                      #Procesa la cancelación de una reserva específica por su id
+    path("iniciar-sesion/", auth_views.LoginView.as_view(template_name="experiencia/login.html"),name="login",),    #Formulario de inicio de sesión usando login.html
+    path("cerrar-sesion/", auth_views.LogoutView.as_view(), name="logout"),                                         #cierra la sesión activa del usuario
+    
+    path("api/", include(router.urls)),                                  #API
 ]

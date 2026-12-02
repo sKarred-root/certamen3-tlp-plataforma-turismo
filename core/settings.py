@@ -37,8 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    
     "experiencia", # APP agregada :3
-    "rest_framework"
+    "rest_framework", #habilita Django REST Framework para exponer la API REST pública
 ]
 
 MIDDLEWARE = [
@@ -127,3 +128,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Redirecciones y ruta de inicio de sesión para la autenticación de clientes
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "catalogo"
+LOGOUT_REDIRECT_URL = "index"
