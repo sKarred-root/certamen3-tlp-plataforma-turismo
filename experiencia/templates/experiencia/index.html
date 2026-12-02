@@ -1,8 +1,26 @@
 {% extends "experiencia/base.html" %}
 {% block title %}Inicio - Agencia de Turismo{% endblock %}
 {% block content %}
-    <!--Mensaje Bienvenida-->
-    <h1>Bienvenido a nuestra agencia de Turismo</h1>   
-    <p>Descubre actividades y recorridos pensados para explorar nuevos lugares.</p>
-    <p><a href="{% url 'catalogo' %}">Ver catálogo de experiencias</a></p> <!--Redirección a Catalogo-->
-{% endblock %}
+
+<!-- bienvenida chaval-->
+
+<section class="home-banner">
+    <div class="banner-overlay">
+        <div class="container banner-content">
+            <span class="banner-subtitle">DESCUBRE · EXPLORA · DISFRUTA</span>
+            <h1>Tu próxima aventura<br>comienza aquí.</h1>
+            <p>
+                tu madre tenia una poya que ya la quisiera yo
+            </p>
+            <a href="{% url 'catalogo' %}" class="btn btn-explore">
+                Explorar destinos
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+
+ {% endblock %}
