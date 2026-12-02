@@ -86,7 +86,7 @@ class ExperienciaViewSet(viewsets.ReadOnlyModelViewSet):  # ReadOnlyModeViewSet,
     
     def get_queryset(self):                               # Django REST utiliza este método para obtener los datos.
         # Se inicializa queryset, se filtra para las Exppericnias publicadas, que correspondan a categoría y ordenada por nombre.
-        queryset = Experiencia.objects.filter(publicada = True).select_related("categoria").order_by("nombre")
+        queryset = Experiencia.objects.filter(publicada = True).select_related("categoria").order_by("id")
         
         # Para obtener la categoría si se elige el filtro.
         categoria_param = self.request.query_params.get("categoria")
