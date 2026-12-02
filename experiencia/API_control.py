@@ -36,7 +36,7 @@ WMO_CODES = {
     99: "Tormenta eléctrica con granizo fuerte"
 }
 
-def obtener_pronostico(E: Experiencia): # Retorna un diccionario con la información necesaria.
+def obtener_pronostico(E: Experiencia): # La info del clima.
 # Los parámetros que queremos recibir de la página.
     parametros = {
         "latitude": E.latitud,     # Las coordenadas definen de qué lugar tomamos la info del pronóstico

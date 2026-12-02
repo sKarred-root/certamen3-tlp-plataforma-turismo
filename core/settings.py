@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "experiencia" # APP agregada :3
+    "experiencia", # APP agregada :3
+    "rest_framework"
 ]
 
 MIDDLEWARE = [
