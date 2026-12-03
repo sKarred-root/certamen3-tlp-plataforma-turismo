@@ -398,3 +398,111 @@
         padding-bottom: 35px;
     }
 }
+
+
+
+
+/* ==============================
+   CATÁLOGO DE EXPERIENCIAS
+============================== */
+
+.catalogo-container {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+/* Encabezado */
+.catalogo-header {
+    margin-bottom: 35px;
+}
+
+.catalogo-header h1 {
+    color: #102B46;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.catalogo-header p {
+    color: #6C7782;
+    margin-bottom: 0;
+}
+
+/* Títulos de sección */
+.section-title {
+    color: #102B46;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Categorías */
+.categoria-badge {
+    background-color: #EAF2F8;
+    color: #19466B;
+    border: 1px solid #D5E3ED;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Tarjetas */
+.experiencia-card {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.experiencia-card .card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.experiencia-card .card-body {
+    padding: 20px;
+}
+
+.experiencia-card .card-title {
+    color: #102B46;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.experiencia-card .card-text {
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.experiencia-card .card-text i {
+    color: #34749D;
+    margin-right: 5px;
+}
+
+/* Imagen no disponible */
+.experiencia-sin-imagen {
+    height: 210px;
+    background-color: #EAF2F8;
+    color: #6C7782;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.experiencia-sin-imagen i {
+    font-size: 35px;
+}
+
+/* Botón */
+.experiencia-card .btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+}
+
+.experiencia-card .btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+}
