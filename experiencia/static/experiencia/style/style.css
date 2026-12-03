@@ -597,3 +597,75 @@
         max-height: 280px;
     }
 }
+
+
+
+/* MIS RESERVAS */
+.reservas-container {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+.reservas-header {
+    margin-bottom: 30px;
+}
+
+.reservas-header h1 {
+    color: #102B46;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.reservas-header p {
+    color: #6C7782;
+    margin-bottom: 0;
+}
+
+.reserva-item {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+.reserva-item .card-body {
+    padding: 20px;
+}
+
+.reserva-item .card-title {
+    color: #102B46;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.reserva-item .card-text {
+    color: #495057;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.reserva-item .card-text i {
+    color: #34749D;
+    margin-right: 5px;
+}
+
+.reserva-item .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 10px;
+}
+
+.reserva-item .btn-outline-danger {
+    margin-top: 10px;
+}
+
+@media (max-width: 576px) {
+    .reservas-container {
+        padding-top: 25px;
+        padding-bottom: 35px;
+    }
+
+    .reservas-header h1 {
+        font-size: 25px;
+    }
+}
