@@ -41,18 +41,18 @@
             <p>{{ data }}</p>
 
             <h2>Reservar</h2>
-            {% if not experiencia.es_futura %}
-                <p>Esta experiencia ya expiró</p>
-            {% elif experiencia.cupos_disponibles == 0 %}
+            {% if not experiencia.es_futura %}          <!--Bloquea reservas si la fecha ya pasó-->
+                <p>Esta experiencia ya expiró</p>       <!--Aviso de experiencia ya pasada-->
+            {% elif experiencia.cupos_disponibles == 0 %}   <!--Bloquea reservas si no quedan cupos libres-->
                 <p>No quedan cupos disponibles</p>
-            {% elif user.is_authenticated %}
+            {% elif user.is_authenticated %}            <!--Muestra el formulario solo si el usuario inició sesión-->
                 <form method="post">
                     {% csrf_token %}
                     <label for="cantidad_participantes">Cantidad de participantes:</label>
-                    <input type="number" id="cantidad_participantes" name="cantidad_participantes" min="1" max="{{ experiencia.cupos_disponibles }}" required>
+                    <input type="number" id="cantidad_participantes" name="cantidad_participantes" min="1" max="{{ experiencia.cupos_disponibles }}" required> <!--ingresa cantidad limitada por los cupos disponibles-->
                     <button type="submit">Reservar</button>
                 </form>
-            {% else %}
+            {% else %} <!--Si no se ha iniciado sesion da la opcion de iniciar sesion-->
             <p><a href="{% url 'login' %}">Inicia sesion</a> para reservar</p>
             {% endif %}
     </article>
