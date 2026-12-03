@@ -3,6 +3,97 @@
    css del home
 ================================= */
 
+
+/* ==============================
+   BARRA SUPERIOR (TOPBAR)
+============================== */
+
+.topbar {
+    background-color: #102B46;
+    color: #ffffff;
+    padding: 14px 0;
+}
+
+/* Logo y nombre de la agencia */
+.topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.topbar .brand i {
+    font-size: 25px;
+}
+
+.topbar .brand strong {
+    font-weight: 700;
+}
+
+/* Opciones de usuario */
+.topbar-options {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Enlaces de la barra */
+.topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.topbar-link:hover {
+    color: #B8D5EA;
+}
+
+.topbar-link i {
+    font-size: 16px;
+}
+
+/* Formulario de cerrar sesión */
+.topbar-options form {
+    margin: 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 576px) {
+    .topbar {
+        padding: 12px 0;
+    }
+
+    .topbar .brand {
+        font-size: 15px;
+    }
+
+    .topbar .brand i {
+        font-size: 20px;
+    }
+
+    .topbar-options {
+        gap: 12px;
+    }
+
+    .topbar-link {
+        font-size: 12px;
+    }
+}
+
+
+
 /* banner */
 
 .home-banner {
@@ -177,4 +268,60 @@
         height: 200px;
     }
 
+}
+
+
+
+/* mmm foot */
+.main-footer {
+    background-color: #102B46;
+    color: #ffffff;
+    padding: 35px 0;
+    margin-top: 50px;
+}
+
+/* Nombre de la agencia */
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-brand i {
+    font-size: 23px;
+}
+
+.footer-brand:hover {
+    color: #B8D5EA;
+}
+
+/* Descripción */
+.footer-description {
+    color: #D5E0E9;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Derechos reservados */
+.footer-copy {
+    color: #D5E0E9;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 767px) {
+    .main-footer {
+        padding: 30px 0;
+        margin-top: 35px;
+    }
+
+    .footer-copy {
+        margin-top: 20px;
+    }
 }
