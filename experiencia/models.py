@@ -5,7 +5,7 @@ from django.db.models import Sum
 
 # Create your models here.
 class Categoria(models.Model):
-    nombre = models.CharField(max_length=100, unique = True) #"unique" impide que hayan 2 categorias con el mismo nombre exacto
+    nombre = models.CharField(max_length=100, unique = True, primary_key=True) #"unique" impide que hayan 2 categorias con el mismo nombre exacto
     
     #Al consultar tabla los resultados se mostraran en orden alfabetico
     class Meta:
@@ -38,7 +38,7 @@ class Experiencia(models.Model):
     publicada = models.BooleanField(default = False) 
         #default = False -> la experiencia nueva parte sin publicar hasta que se active
         
-    categorias = models.ManyToManyField(Categoria, related_name="experiencias", blank=True, help_text="MANTENER PRESIONADO CTRL PARA SELECCIONAR/") 
+    categoria = models.ForeignKey(Categoria,on_delete=models.PROTECT)
         #related_name="experiencias" ->permite consultar desde una categoría sus experiencias asociadas
         #blank=True ->permite crear una experiencia sin asignarle categorías todavía
     

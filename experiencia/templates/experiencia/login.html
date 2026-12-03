@@ -2,11 +2,11 @@
 {% block title %}Iniciar sesión{% endblock %}
 
 {% block content %}
-    <h1>Iniciar sesión</h1>
+    <h1>Iniciar sesión</h1> <!--Inicio de sesion-->
 
     <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+        {% csrf_token %}    <!--Token de seguridad-->
+        {{ form.as_p }}     <!--Renderiza los campos de usuario y contraseña envueltos en párrafos-->
         <button type="submit">Entrar</button>
     </form>
 {% endblock %}

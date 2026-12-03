@@ -7,9 +7,9 @@ from .models import Experiencia
 
 class ExperienciaSerializer(serializers.ModelSerializer):
     categoria = serializers.CharField(source="categoria.nombre", read_only=True)
-    class meta:                           # Se configura "la tabla".
+    class Meta:                           # Se configura "la tabla".
         model = Experiencia               # El modelo es Experiencia.
-        field = ["nombre",                # Todas las características que queremos mostrar.
+        fields = ["nombre",                # Todas las características que queremos mostrar.
                  "ubicacion",
                  "descripcion",
                  "fecha",
