@@ -1,26 +1,170 @@
-{% extends "experiencia/base.html" %}
-{% block title %}Inicio - Agencia de Turismo{% endblock %}
+
+{% extends 'experiencia/base.html' %}
+
+{% block title %}
+Inicio - Agencia de Turismo
+{% endblock %}
+
 {% block content %}
 
-<!-- bienvenida chaval-->
+<!-- BANNER PRINCIPAL -->
 
 <section class="home-banner">
+
     <div class="banner-overlay">
+
         <div class="container banner-content">
-            <span class="banner-subtitle">DESCUBRE · EXPLORA · DISFRUTA</span>
-            <h1>Tu próxima aventura<br>comienza aquí.</h1>
+
+            <h1>Tu próxima aventura comienza aquí.</h1>
+
             <p>
-                tu madre tenia una poya que ya la quisiera yo
+                Descubre lugares increíbles y vive experiencias
+                que recordarás para siempre.
             </p>
-            <a href="{% url 'catalogo' %}" class="btn btn-explore">
-                Explorar destinos
+
+            <a href="{% url 'catalogo' %}" class="btn btn-primary">
+                Explorar experiencias
                 <i class="bi bi-arrow-right"></i>
             </a>
+
         </div>
+
     </div>
+
 </section>
 
 
+<!-- INFORMACIÓN DE LA AGENCIA -->
+
+<section class="principal-info row">
+
+    <div class="col-md-6">
+
+        <div class="info-agencia">
+
+            <h2><strong>DESCUBRE NUEVOS LUGARES</strong></h2>
+
+            <p>
+                En nuestra agencia buscamos ofrecer experiencias
+                turísticas que permitan conocer distintos lugares,
+                disfrutar de nuevas actividades y crear recuerdos
+                inolvidables.
+            </p>
+
+        </div>
+
+    </div>
 
 
- {% endblock %}
+    <div class="col-md-6">
+
+        <div class="info-agencia">
+
+            <h2><strong>PLANIFICA TU PRÓXIMA AVENTURA</strong></h2>
+
+            <p>
+                Explora nuestro catálogo de experiencias y encuentra
+                actividades disponibles según tus intereses.
+                Conoce sus características, fechas, ubicaciones y
+                precios antes de realizar tu reserva.
+            </p>
+
+            <a href="{% url 'catalogo' %}" class="btn btn-primary">
+                Explorar catálogo
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRÓXIMAS EXPERIENCIAS -->
+
+<section class="container principal-experiencias">
+
+    <h2 class="text-center mb-4">
+        <strong>PRÓXIMAS EXPERIENCIAS</strong>
+    </h2>
+
+    <div class="row">
+
+        {% for experiencia in experiencias %}
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card experiencia-card h-100">
+
+                {% if experiencia.imagen %}
+
+                    <img src="{{ experiencia.imagen }}"
+                         class="card-img-top"
+                         alt="{{ experiencia.nombre }}">
+
+                {% else %}
+
+                    <div class="experiencia-imagen-vacia">
+                        <i class="bi bi-image"></i>
+                    </div>
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ experiencia.nombre }}
+                    </h5>
+
+                    <p class="card-text">
+                        <i class="bi bi-geo-alt"></i>
+                        {{ experiencia.ubicacion }}
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Fecha:</strong>
+                        {{ experiencia.fecha|date:"d/m/Y" }}
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Duración:</strong>
+                        {{ experiencia.duracion_horas }} horas
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Precio:</strong>
+                        ${{ experiencia.precio_por_persona }}
+                    </p>
+
+                    <a href="{% url 'detalle' experiencia.id %}"
+                       class="btn btn-primary">
+                        Ver experiencia
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">
+            Todavía no hay experiencias disponibles.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-3">
+
+        <a href="{% url 'catalogo' %}" class="btn btn-primary">
+            Ver catálogo completo
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

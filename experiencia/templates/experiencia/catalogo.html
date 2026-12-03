@@ -1,17 +1,36 @@
+
 {% extends "experiencia/base.html" %}
 {% block title %}Catálogo de Experiencias{% endblock %}
+
 {% block content %}
 
-    <h1>Catalogo de Experiencias</h1>
+<div class="container catalogo-container">
 
-    <h2>Categorias</h2>
-    <ul>
-        {% for cat in categorias %}     <!--Recorre las categorias-->
-            <li>{{ cat.nombre }}</li>   <!--imprime el nombre de la categoria-->
-        {% empty %}                     <!--En caso de que categoria este vacía-->
-            <li>No hay categorias registradas</li>
-        {% endfor %}
-    </ul>
+    <!-- Encabezado -->
+    <div class="catalogo-header">
+        <h1>Catálogo de Experiencias</h1>
+        <p>Descubre nuestros destinos y encuentra tu próxima aventura.</p>
+    </div>
+
+    <!-- Categorías -->
+    <section class="categorias-section mb-5">
+
+        <h2 class="section-title">Categorías</h2>
+
+        <div class="d-flex flex-wrap gap-2">
+            {% for cat in categorias %}         <!--Recorre las categorias-->
+                <span class="badge categoria-badge">
+                    {{ cat.nombre }}        <!--imprime el nombre de la categoria-->
+                </span>
+            {% empty %}         <!-- y en caso de que categoria este vacía-->
+                <p class="text-muted">No hay categorías registradas.</p>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <!-- Experiencias -->
+    <section class="experiencias-section">
 
     <h2> Experiencias publicadas</h2>
     <div>
@@ -25,27 +44,67 @@
                 <a href="{% url 'detalle' exp.pk %}">{{ exp.nombre }}</a>
             </h3> 
 
-            {% if exp.imagen %}     <!--Verifica si hay una imagen para mostrarla-->
-                <p><img src="{{ exp.imagen }}" alt="{{ exp.nombre }}" width="250"></p>
-            {% endif %}
+                        {% if exp.imagen %}     <!--Verifica si hay una imagen para mostrarla-->
+                            <img src="{{ exp.imagen }}"
+                                 class="card-img-top"
+                                 alt="{{ exp.nombre }}">
+                        {% else %}
+                            <div class="experiencia-sin-imagen">
+                                <i class="bi bi-image"></i>
+                                <span>Imagen no disponible</span>
+                            </div>
+                        {% endif %}
 
-            <!--Imprimen campos del modelo "Experiencia"-->
-            <p><strong>Ubicación:</strong> {{ exp.ubicacion }}</p>
-            <p><strong>Fecha:</strong> {{ exp.fecha }}</p>
-            <p><strong>Precio por persona:</strong> ${{ exp.precio_por_persona }}</p> <!--El "$" es texto que acompaña el numero-->
+                        <div class="card-body d-flex flex-column">
 
-            <p>
-                <strong>Estado:</strong>    <!--Experiencia proxima o pasada-->
-                {% if exp.es_futura %}      <!--Evalua con @property es_futura-->
-                    Próxima                 <!--Si devuelve "True" imprime proxima-->
-                {% else %}
-                    Pasada                  <!--Si devuelve "False" imprime pasada-->
-                {% endif %}
-            </p>
-            <p><a href="{% url 'detalle' exp.pk %}">Ver detalle</a></p> <!--Redirige al detalle de la experiencia-->
-        </article>
-        <hr>
-    {% empty %}
-        <p>No hay experiencias publicadas por ahora</p> <!--Mensaje por si no hay experiencias-->
-    {% endfor %}
+                                <!--Imprimen campos del modelo "Experiencia"-->
+                            <h3 class="card-title">
+                                {{ exp.nombre }}
+                            </h3>
+
+                            <p class="card-text text-muted">
+                                <i class="bi bi-geo-alt"></i>
+                                {{ exp.ubicacion }}
+                            </p>
+
+                            <hr>
+
+                            <p class="card-text">
+                                <i class="bi bi-calendar-event"></i>
+                                <strong>Fecha:</strong> {{ exp.fecha|date:"d/m/Y H:i" }}
+                            </p>
+
+                            <p class="card-text">
+                                <i class="bi bi-cash"></i>
+                                <strong>Precio por persona:</strong>
+                                ${{ exp.precio_por_persona }}   <!--El "$" es texto que acompaña el numero-->
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Estado:</strong>        <!--Experiencia proxima o pasada-->
+                                {% if exp.es_futura %}      <!--Evalua con @property es_futura-->
+                                    <span class="badge bg-success">Próxima</span>    <!--Si devuelve "True" imprime proxima-->
+                                {% else %}
+                                    <span class="badge bg-secondary">Pasada</span>  <!--Si devuelve "False" imprime pasada-->
+                                {% endif %}
+                            </p>
+<!--Redirige al detalle de la experiencia-->
+                            <a href="{% url 'detalle' exp.pk %}"        
+                                class="btn btn-primary mt-auto">
+                                Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        No hay experiencias publicadas por ahora.
+                    </div> <!--Mensaje de error por si no hay experiencias-->
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
 {% endblock %}

@@ -1,214 +1,86 @@
 
 /* ==============================
-   mmm paletas
+   css del home
 ================================= */
-
-:root {
-    --azul-marino: #102B46;
-    --azul-principal: #19466B;
-    --azul-secundario: #34749D;
-    --azul-claro: #EAF2F8;
-    --blanco: #FFFFFF;
-    --gris: #6C7782;
-    --gris-claro: #E5E9ED;
-}
 
 
 /* ==============================
-   base:
-================================= */
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--blanco);
-    color: var(--azul-marino);
-    margin: 0;
-}
-
-
-/* ==============================
-   navbar superior (del login, ayuda, etc)
-================================= */
+   BARRA SUPERIOR (TOPBAR)
+============================== */
 
 .topbar {
-    background-color: var(--blanco);
-    border-bottom: 1px solid var(--gris-claro);
-    padding: 15px 0;
+    background-color: #102B46;
+    color: #ffffff;
+    padding: 14px 0;
 }
 
-.brand {
+/* Logo y nombre de la agencia */
+.topbar .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-
-    color: var(--azul-marino);
+    color: #ffffff;
     text-decoration: none;
-
     font-size: 19px;
-    letter-spacing: 1px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
 }
 
-.brand i {
-    font-size: 27px;
-    color: var(--azul-secundario);
+.topbar .brand i {
+    font-size: 25px;
 }
 
-.brand strong {
+.topbar .brand strong {
     font-weight: 700;
 }
 
-
-/* Opciones superiores */
-
+/* Opciones de usuario */
 .topbar-options {
     display: flex;
     align-items: center;
     gap: 25px;
 }
 
+/* Enlaces de la barra */
 .topbar-link {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-
-    color: var(--gris);
+    color: #ffffff;
     text-decoration: none;
-
-    font-size: 13px;
-    transition: color 0.2s ease;
-}
-
-.topbar-link i {
-    font-size: 17px;
-}
-
-.topbar-link:hover {
-    color: var(--azul-secundario);
-}
-
-.logout-link {
+    font-size: 14px;
     background: none;
     border: none;
     padding: 0;
-    font-family: inherit;
     cursor: pointer;
-}
-
-
-/* ==============================
-navbar principal
-================================= */
-
-.main-navbar {
-    background-color: var(--blanco);
-    border-bottom: 1px solid var(--gris-claro);
-    padding: 8px 0;
-}
-
-.main-navbar .navbar-nav {
-    gap: 45px;
-}
-
-.main-navbar .nav-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-
-    color: var(--azul-marino);
-
-    font-size: 14px;
-    font-weight: 500;
-
-    padding: 8px 12px;
-
     transition: color 0.2s ease;
 }
 
-.main-navbar .nav-link i {
-    font-size: 21px;
+.topbar-link:hover {
+    color: #B8D5EA;
 }
 
-.main-navbar .nav-link:hover {
-    color: var(--azul-secundario);
+.topbar-link i {
+    font-size: 16px;
 }
 
-
-/* Botón menú responsive */
-
-.main-navbar .navbar-toggler {
-    border-color: var(--gris-claro);
-}
-
-.main-navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.15rem rgba(52, 116, 157, 0.25);
-}
-
-
-/* ==============================
-   CONTENIDO PRINCIPAL
-================================= */
-
-main {
-    min-height: 65vh;
-}
-
-
-/* ==============================
-footer
-================================= */
-
-.main-footer {
-    background-color: var(--azul-marino);
-    color: var(--blanco);
-
-    padding: 35px 0;
-    margin-top: 50px;
-}
-
-.footer-brand {
-    color: var(--blanco);
-    text-decoration: none;
-
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.footer-brand i {
-    margin-right: 8px;
-    color: #8FC3E3;
-}
-
-.footer-description {
-    color: #C4D1DC;
-    font-size: 13px;
-    margin-top: 10px;
-    margin-bottom: 0;
-}
-
-.footer-copy {
-    color: #C4D1DC;
-    font-size: 12px;
+/* Formulario de cerrar sesión */
+.topbar-options form {
     margin: 0;
 }
 
-
-/* ==============================
-tamaños cokets
-================================= */
-
-@media (max-width: 768px) {
-
+/* Adaptación para celulares */
+@media (max-width: 576px) {
     .topbar {
         padding: 12px 0;
     }
 
-    .brand {
+    .topbar .brand {
         font-size: 15px;
     }
 
-    .brand i {
-        font-size: 22px;
+    .topbar .brand i {
+        font-size: 20px;
     }
 
     .topbar-options {
@@ -218,24 +90,235 @@ tamaños cokets
     .topbar-link {
         font-size: 12px;
     }
+}
 
-    .topbar-link i {
-        font-size: 16px;
+
+
+/* banner */
+
+.home-banner {
+    min-height: 390px;
+    background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+    background-position: center;
+    background-size: cover;
+    margin-bottom: 40px;
+}
+
+.banner-overlay {
+    min-height: 390px;
+    background-color: rgba(16, 43, 70, 0.45);
+    display: flex;
+    align-items: center;
+}
+
+.banner-content {
+    color: #FFFFFF;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.banner-content h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.banner-content p {
+    font-size: 1.1rem;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+
+/* información */
+
+.principal-info {
+    margin: 40px 0;
+    padding: 20px;
+}
+
+.info-agencia {
+    background-color: #FFFFFF;
+    color: #102B46;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    text-align: center;
+}
+
+.info-agencia h2 {
+    color: #19466B;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.info-agencia p {
+    color: #444444;
+    line-height: 1.7;
+}
+
+
+/* próximas experiencias */
+
+.principal-experiencias {
+    padding: 30px 0;
+    margin: 20px auto;
+}
+
+.principal-experiencias h2 {
+    color: #19466B;
+}
+
+
+/* tarjetas */
+
+.experiencia-card {
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E5E9ED;
+}
+
+.experiencia-card .card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.experiencia-imagen-vacia {
+    height: 220px;
+    background-color: #EAF2F8;
+    color: #34749D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.experiencia-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.experiencia-card .card-title {
+    color: #19466B;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.experiencia-card .card-text {
+    color: #444444;
+    line-height: 1.6;
+}
+
+.experiencia-card .card-body .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+
+/* botones */
+
+.btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+    color: #FFFFFF;
+}
+
+
+/* responsividad */
+
+@media (max-width: 768px) {
+
+    .home-banner {
+        min-height: 340px;
     }
 
-    .main-navbar .navbar-nav {
-        gap: 5px;
-        padding-top: 15px;
+    .banner-overlay {
+        min-height: 340px;
     }
 
-    .main-navbar .nav-link {
-        flex-direction: row;
-        justify-content: center;
-        padding: 12px;
+    .banner-content h1 {
+        font-size: 2rem;
     }
 
+    .principal-info {
+        margin: 20px 0;
+        background-color: #EAF2F8 ;
+    }
+
+    .info-agencia {
+        margin-bottom: 15px;
+    }
+
+    .principal-experiencias {
+        padding: 20px;
+    }
+
+    .experiencia-card .card-img-top {
+        height: 200px;
+    }
+
+}
+
+
+
+/* mmm foot */
+.main-footer {
+    background-color: #102B46;
+    color: #ffffff;
+    padding: 35px 0;
+    margin-top: 50px;
+}
+
+/* Nombre de la agencia */
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-brand i {
+    font-size: 23px;
+}
+
+.footer-brand:hover {
+    color: #B8D5EA;
+}
+
+/* Descripción */
+.footer-description {
+    color: #D5E0E9;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Derechos reservados */
+.footer-copy {
+    color: #D5E0E9;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 767px) {
     .main-footer {
-        text-align: center;
+        padding: 30px 0;
+        margin-top: 35px;
     }
 
     .footer-copy {
@@ -243,16 +326,274 @@ tamaños cokets
     }
 }
 
-@media (max-width: 480px) {
 
-    .topbar .container {
-        flex-direction: column;
+
+/* mmm login */
+
+.login-container {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Tarjeta */
+.login-card {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+/* Encabezado */
+.login-icon {
+    font-size: 38px;
+    color: #19466B;
+}
+
+.login-title {
+    color: #102B46;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.login-card .text-muted {
+    font-size: 14px;
+}
+
+/* Campos */
+.login-card .form-label {
+    color: #102B46;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CED4DA;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.login-card input:focus {
+    border-color: #86B7FE;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Botón */
+.login-card .btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+}
+
+.login-card .btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .login-container {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
+
+
+
+
+/* ==============================
+   CATÁLOGO DE EXPERIENCIAS
+============================== */
+
+.catalogo-container {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+/* Encabezado */
+.catalogo-header {
+    margin-bottom: 35px;
+}
+
+.catalogo-header h1 {
+    color: #102B46;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.catalogo-header p {
+    color: #6C7782;
+    margin-bottom: 0;
+}
+
+/* Títulos de sección */
+.section-title {
+    color: #102B46;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Categorías */
+.categoria-badge {
+    background-color: #EAF2F8;
+    color: #19466B;
+    border: 1px solid #D5E3ED;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Tarjetas */
+.experiencia-card {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.experiencia-card .card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.experiencia-card .card-body {
+    padding: 20px;
+}
+
+.experiencia-card .card-title {
+    color: #102B46;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.experiencia-card .card-text {
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.experiencia-card .card-text i {
+    color: #34749D;
+    margin-right: 5px;
+}
+
+/* Imagen no disponible */
+.experiencia-sin-imagen {
+    height: 210px;
+    background-color: #EAF2F8;
+    color: #6C7782;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.experiencia-sin-imagen i {
+    font-size: 35px;
+}
+
+/* Botón */
+.experiencia-card .btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+}
+
+.experiencia-card .btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+}
+
+
+
+
+/* DETALLE DE EXPERIENCIA */
+.detalle-container {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+.detalle-title {
+    color: #102B46;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.detalle-imagen {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.detalle-subtitle {
+    color: #102B46;
+    font-size: 21px;
+    font-weight: 600;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.detalle-descripcion {
+    color: #495057;
+    line-height: 1.6;
+}
+
+.detalle-container .list-group-item {
+    font-size: 14px;
+    padding: 12px 15px;
+    border-color: #DEE2E6;
+}
+
+.detalle-container .list-group-item strong {
+    color: #102B46;
+}
+
+.detalle-container .categoria-badge {
+    background-color: #EAF2F8;
+    color: #19466B;
+    border: 1px solid #D5E3ED;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.reserva-card {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+.reserva-card .detalle-subtitle {
+    margin-top: 0;
+}
+
+.reserva-card .form-label {
+    color: #102B46;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.reserva-card .btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+}
+
+@media (max-width: 576px) {
+    .detalle-container {
+        padding-top: 25px;
+        padding-bottom: 35px;
     }
 
-    .topbar-options {
-        margin-top: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .detalle-title {
+        font-size: 25px;
     }
 
+    .detalle-imagen {
+        max-height: 280px;
+    }
 }
