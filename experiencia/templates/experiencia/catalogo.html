@@ -32,17 +32,18 @@
     <!-- Experiencias -->
     <section class="experiencias-section">
 
-    <h2> Experiencias publicadas</h2>
-    <div>
-        <a href="{% url 'catalogo' %}">
-            Todos
-        </a>
-    </div>
-    {% for exp in experiencias %}   <!--Recorre experiencias-->
-        <article>                   <!--Agrupar info en la misma experiencia-->
-            <h3>
-                <a href="{% url 'detalle' exp.pk %}">{{ exp.nombre }}</a>
-            </h3> 
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Experiencias publicadas</h2>
+            <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
+                Todos
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            {% for exp in experiencias %}   <!--Recorre experiencias-->
+                <div class="col-md-6 col-lg-4">
+                    <article class="card experiencia-card h-100">                   <!--Agrupar info en la misma experiencia-->
 
                         {% if exp.imagen %}     <!--Verifica si hay una imagen para mostrarla-->
                             <img src="{{ exp.imagen }}"
@@ -57,9 +58,11 @@
 
                         <div class="card-body d-flex flex-column">
 
-                                <!--Imprimen campos del modelo "Experiencia"-->
+                            <!--Imprimen campos del modelo "Experiencia"-->
                             <h3 class="card-title">
-                                {{ exp.nombre }}
+                                <a href="{% url 'detalle' exp.pk %}" class="text-decoration-none">
+                                    {{ exp.nombre }}
+                                </a>
                             </h3>
 
                             <p class="card-text text-muted">
@@ -88,14 +91,17 @@
                                     <span class="badge bg-secondary">Pasada</span>  <!--Si devuelve "False" imprime pasada-->
                                 {% endif %}
                             </p>
-<!--Redirige al detalle de la experiencia-->
-                            <a href="{% url 'detalle' exp.pk %}"        
-                                class="btn btn-primary mt-auto">
+
+                            <!--Redirige al detalle de la experiencia-->
+                            <a href="{% url 'detalle' exp.pk %}"
+                               class="btn btn-primary mt-auto">
                                 Ver detalles
                             </a>
+
                         </div>
-                    </div>
+                    </article>
                 </div>
+
             {% empty %}
                 <div class="col-12">
                     <div class="alert alert-info">
@@ -103,6 +109,7 @@
                     </div> <!--Mensaje de error por si no hay experiencias-->
                 </div>
             {% endfor %}
+
         </div>
     </section>
 </div>
