@@ -325,3 +325,76 @@
         margin-top: 20px;
     }
 }
+
+
+
+/* mmm login */
+
+.login-container {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Tarjeta */
+.login-card {
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+}
+
+/* Encabezado */
+.login-icon {
+    font-size: 38px;
+    color: #19466B;
+}
+
+.login-title {
+    color: #102B46;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.login-card .text-muted {
+    font-size: 14px;
+}
+
+/* Campos */
+.login-card .form-label {
+    color: #102B46;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CED4DA;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.login-card input:focus {
+    border-color: #86B7FE;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Botón */
+.login-card .btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+}
+
+.login-card .btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .login-container {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
