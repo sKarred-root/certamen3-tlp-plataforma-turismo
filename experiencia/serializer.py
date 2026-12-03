@@ -6,7 +6,7 @@ from .models import Experiencia
 #               transmitir datos que tengamoss guardados a otros dispositivos con otros lenguajes.
 
 class ExperienciaSerializer(serializers.ModelSerializer):
-    categoria = serializers.CharField(source="categoria.nombre", read_only=True)
+    categorias = serializers.SlugRelatedField(slug_field="nombre", many=True, read_only=True)
     class Meta:                           # Se configura "la tabla".
         model = Experiencia               # El modelo es Experiencia.
         fields = ["nombre",                # Todas las características que queremos mostrar.
@@ -18,5 +18,5 @@ class ExperienciaSerializer(serializers.ModelSerializer):
                  "latitud",
                  "longitud",
                  "duracion_horas",
-                 "categoria"]
+                 "categorias"]
     

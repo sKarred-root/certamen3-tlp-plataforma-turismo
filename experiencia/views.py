@@ -12,8 +12,9 @@ def inicio_view(request): #index.html
     return render(request, "experiencia/index.html")
 
 def catalogo_view(request): 
-    experiencias = Experiencia.objects.filter(publicada=True) #Datos de experiencias que esten publicadas
-    categorias = Categoria.objects.all()    #Datos de Categoria
+    #categoriaSelected = request.GET.get("categoria")
+    experiencias = Experiencia.objects.filter(publicada=True)   #Datos de experiencias que esten publicadas
+    categorias = Categoria.objects.all()                        #Datos de Categoria
     contexto = {    
         "experiencias": experiencias,
         "categorias": categorias,
@@ -86,7 +87,7 @@ class ExperienciaViewSet(viewsets.ReadOnlyModelViewSet):  # ReadOnlyModeViewSet,
     
     def get_queryset(self):                               # Django REST utiliza este método para obtener los datos.
         # Se inicializa queryset, se filtra para las Exppericnias publicadas, que correspondan a categoría y ordenada por nombre.
-        queryset = Experiencia.objects.filter(publicada = True).select_related("categoria").order_by("id")
+        queryset = Experiencia.objects.filter(publicada = True).prefetch_related("categorias").order_by("id")
         
         # Para obtener la categoría si se elige el filtro.
         categoria_param = self.request.query_params.get("categoria")
@@ -94,7 +95,7 @@ class ExperienciaViewSet(viewsets.ReadOnlyModelViewSet):  # ReadOnlyModeViewSet,
         # Comprueba que se haya escrito un filtro, si no, se lo salta.
         if categoria_param:
             # Filtra según el nombre de la categoría ignorando entre mayúsculas y minúsculas.
-            queryset = queryset.filter(categoria__nombre__iexact=categoria_param.strip())
+            queryset = queryset.filter(categorias__nombre__iexact=categoria_param.strip()).distinct()
         
         return queryset
     

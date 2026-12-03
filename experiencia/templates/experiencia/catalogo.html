@@ -14,6 +14,11 @@
     </ul>
 
     <h2> Experiencias publicadas</h2>
+    <div>
+        <a href="{% url 'catalogo' %}">
+            Todos
+        </a>
+    </div>
     {% for exp in experiencias %}   <!--Recorre experiencias-->
         <article>                   <!--Agrupar info en la misma experiencia-->
             <h3>
