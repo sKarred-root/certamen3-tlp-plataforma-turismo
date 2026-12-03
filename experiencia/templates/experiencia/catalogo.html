@@ -37,6 +37,11 @@
             <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
                 Todos
             </a>
+            {% for cat in categoria %}
+            <a href="{% url 'catalogo' %}?categoria={{ cat.nombre }}" class="btn btn-outline-secondary btn-sm">
+                {{ cat.nombre }}
+            </a>
+            {% endfor %}
         </div>
 
         <div class="row g-4">
