@@ -1,4 +1,5 @@
 import requests
+from datetime import datetime
 from .models import Experiencia
 
 # Endpoint que conecta a la página "Open Meteo" para revisar el clima
@@ -36,6 +37,39 @@ WMO_CODES = {
     99: "Tormenta eléctrica con granizo fuerte"
 }
 
+
+# Íconos de Bootstrap según el código meteorológico
+WMO_ICONS = {
+    0: "bi-sun",
+    1: "bi-sun",
+    2: "bi-cloud-sun",
+    3: "bi-cloud",
+    45: "bi-cloud-fog2",
+    48: "bi-cloud-fog2",
+    51: "bi-cloud-drizzle",
+    53: "bi-cloud-drizzle",
+    55: "bi-cloud-drizzle",
+    56: "bi-cloud-drizzle",
+    57: "bi-cloud-drizzle",
+    61: "bi-cloud-rain",
+    63: "bi-cloud-rain",
+    65: "bi-cloud-rain-heavy",
+    66: "bi-cloud-rain",
+    67: "bi-cloud-rain-heavy",
+    71: "bi-cloud-snow",
+    73: "bi-cloud-snow",
+    75: "bi-cloud-snow",
+    77: "bi-cloud-snow",
+    80: "bi-cloud-rain",
+    81: "bi-cloud-rain",
+    82: "bi-cloud-rain-heavy",
+    85: "bi-cloud-snow",
+    86: "bi-cloud-snow",
+    95: "bi-cloud-lightning-rain",
+    96: "bi-cloud-lightning-rain",
+    99: "bi-cloud-lightning-rain"
+}
+
 def obtener_pronostico(E: Experiencia): # La info del clima.
 # Los parámetros que queremos recibir de la página.
     parametros = {
@@ -52,22 +86,37 @@ def obtener_pronostico(E: Experiencia): # La info del clima.
     }
     
     # Obteniendo información de la API
-    response = requests.get(url, params=parametros)  # Obtiene la info de la API con los parámetros que necesitamos.
+    response = requests.get(url, params=parametros, timeout=5)  # Obtiene la info de la API con los parámetros que necesitamos.
     response.raise_for_status()                      # En caso de que no encuentre la información, lanza error.
     datos = response.json()                          # Extraer la info como diccionario. datos["daily"] = {"time" : [*14 elementos*], "weather_code" : [*14 elementos*]}
     
     info = datos["daily"]
     
     lista = []
-    cantElementos = len(info["time"])
-    for i in range(cantElementos):
-        lista.append([])
-    for dato in info:
-        cont = 0
-        for elem in info[dato]:
-            if dato == "weather_code":
-                lista[cont].append(WMO_CODES[int(elem)])
-            else:
-                lista[cont].append(elem)
-            cont += 1
-    return lista  # Retorna listas de sublistas con el siguiente formato [[fecha, clima, tMax, tMin]]
+
+  # Recorrer los 14 días del pronóstico
+    for i in range(len(info["time"])):
+
+        codigo = int(info["weather_code"][i])
+
+        # Crear un diccionario con los datos de cada día
+        dia = {
+            "fecha": datetime.strptime(
+                info["time"][i], "%Y-%m-%d"
+            ).date(),
+
+            "clima": WMO_CODES.get(
+                codigo, "Clima no disponible"
+            ),
+
+            "icono": WMO_ICONS.get(
+                codigo, "bi-cloud"
+            ),
+
+            "maxima": info["temperature_2m_max"][i],
+            "minima": info["temperature_2m_min"][i],
+        }
+
+        lista.append(dia)
+
+    return lista

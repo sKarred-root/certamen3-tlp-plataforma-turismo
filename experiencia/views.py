@@ -6,6 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 
 from experiencia import API_control
+from requests.exceptions import RequestException
+
 from rest_framework import viewsets, permissions
 from .serializer import ExperienciaSerializer
 
@@ -89,9 +91,27 @@ def detalle_view(request, pk):
             messages.success(request, "Reserva realizada con éxito")
             return redirect("reservas")
 
+    # Obtener el pronóstico del clima desde la API
+    pronostico = []
+    error_clima = False
+
+    try:
+        pronostico = API_control.obtener_pronostico(experiencia)
+
+    except RequestException:
+        # La página puede seguir funcionando si la API no responde
+        error_clima = True
+
+    # Fecha de la experiencia en la zona horaria local
+    fecha_experiencia = timezone.localtime(
+        experiencia.fecha
+    ).date()
+
     contexto = {
         "experiencia": experiencia,
-        "data": API_control.obtener_pronostico(experiencia)
+        "pronostico": pronostico,
+        "fecha_experiencia": fecha_experiencia,
+        "error_clima": error_clima,
     }
 
     return render(request, "experiencia/detalle.html", contexto)

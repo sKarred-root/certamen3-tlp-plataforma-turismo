@@ -15,6 +15,7 @@
         <div class="row g-4">
 
             <div class="col-lg-7">
+
                 <h1 class="detalle-title">{{ experiencia.nombre }}</h1>       <!--Mostrar nombre de experiencia-->
 
                 {% if experiencia.imagen %}             <!--Mostrar imagen de la experiencia-->
@@ -23,7 +24,7 @@
 
                 <p class="mt-3">
                     <strong>Estado:</strong>        <!--Revisar si la experiencia es proxima o si ya pasó-->
-                    {% if experiencia.es_futura%}
+                    {% if experiencia.es_futura %}
                         <span class="badge bg-success">Próxima</span>
                     {% else %}
                         <span class="badge bg-secondary">Pasada</span>
@@ -33,29 +34,86 @@
                 <h2 class="detalle-subtitle">Descripción</h2>                <!--Mostrar descripción-->
                 <p class="detalle-descripcion">{{ experiencia.descripcion }}</p>
 
-                <h2 class="detalle-subtitle">Datos</h2>      <!--Mostrar datos de la Experiencia-->
+                <!-- Pronóstico meteorológico -->
+                <h2 class="detalle-subtitle">Pronóstico del tiempo</h2>
+
+                <p class="text-muted small">
+                    Pronóstico para los próximos 14 días en {{ experiencia.ubicacion }}.
+                </p>
+
+                {% if error_clima %}
+                    <div class="alert alert-secondary">
+                        <i class="bi bi-cloud-slash"></i>
+                        No fue posible obtener el pronóstico del tiempo en este momento.
+                    </div>
+
+                {% elif pronostico %}
+                    <div class="pronostico-container">
+                        <div class="pronostico-scroll">
+
+                            {% for dia in pronostico %}
+                                <div class="pronostico-dia {% if dia.fecha == fecha_experiencia %}dia-experiencia{% endif %}">
+
+                                    <!-- Nombre del día -->
+                                    <span class="pronostico-nombre">
+                                        {{ dia.fecha|date:"D" }}
+                                    </span>
+
+                                    <!-- Número y mes -->
+                                    <span class="pronostico-fecha">
+                                        {{ dia.fecha|date:"d M" }}
+                                    </span>
+
+                                    <!-- Icono del clima obtenido desde la API -->
+                                    <i class="bi {{ dia.icono }} pronostico-icono"></i>
+
+                                    <!-- Condición meteorológica -->
+                                    <span class="pronostico-clima">
+                                        {{ dia.clima }}
+                                    </span>
+
+                                    <!-- Temperaturas obtenidas desde la API -->
+                                    <div class="pronostico-temperaturas">
+                                        <strong>{{ dia.maxima|floatformat:0 }}°</strong>
+                                        <span>{{ dia.minima|floatformat:0 }}°</span>
+                                    </div>
+
+                                    {% if dia.fecha == fecha_experiencia %}
+                                        <span class="pronostico-etiqueta">
+                                            <i class="bi bi-calendar-check"></i> Experiencia
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    <p class="text-muted small mt-2">
+                        <i class="bi bi-info-circle"></i>
+                        Las temperaturas corresponden a la máxima y mínima diaria.
+                    </p>
+
+                {% else %}
+                    <div class="alert alert-secondary">
+                        No hay información meteorológica disponible.
+                    </div>
+                {% endif %}
+
+                <h2 class="detalle-subtitle">Datos de la experiencia</h2>      <!--Mostrar datos de la Experiencia-->
+
                 <ul class="list-group mb-4">
-                    <li class="list-group-item">
-                        <strong>Ubicación:</strong> {{ experiencia.ubicacion }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Duración:</strong> {{ experiencia.duracion_horas }} horas
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Precio por persona:</strong> ${{ experiencia.precio_por_persona }}
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Capacidad máxima:</strong> {{ experiencia.capacidad_max }} personas
-                    </li>
-                    <li class="list-group-item">
-                        <strong>Coordenadas:</strong> {{ experiencia.latitud }}, {{ experiencia.longitud }}
-                    </li>
+                    <li class="list-group-item"><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</li>
+                    <li class="list-group-item"><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</li>
+                    <li class="list-group-item"><strong>Duración:</strong> {{ experiencia.duracion_horas }} horas</li>
+                    <li class="list-group-item"><strong>Precio por persona:</strong> ${{ experiencia.precio_por_persona }}</li>
+                    <li class="list-group-item"><strong>Capacidad máxima:</strong> {{ experiencia.capacidad_max }} personas</li>
+                    <li class="list-group-item"><strong>Coordenadas:</strong> {{ experiencia.latitud }}, {{ experiencia.longitud }}</li>
                 </ul>
 
                 <h2 class="detalle-subtitle">Categorías</h2> <!--Mostrar Categorias de la experiencia-->
+
                 <div class="d-flex flex-wrap gap-2 mb-4">
                     {% for cat in experiencia.categorias.all %}
                         <span class="badge categoria-badge">{{ cat.nombre }}</span>
@@ -64,51 +122,49 @@
                     {% endfor %}
                 </div>
 
-                <p>{{ data }}</p>
             </div>
 
             <div class="col-lg-5">
+
                 <div class="card reserva-card">
                     <div class="card-body p-4">
+
                         <h2 class="detalle-subtitle">Reservar</h2>
 
-                        {% if not experiencia.es_futura %}          <!--Bloquea reservas si la fecha ya pasó-->
-                            <div class="alert alert-secondary">
-                                Esta experiencia ya expiró
-                            </div>       <!--Aviso de experiencia ya pasada-->
+                        {% if not experiencia.es_futura %} <!--Bloquea reservas si la fecha ya pasó-->
+                            <div class="alert alert-secondary">Esta experiencia ya expiró</div> <!--Aviso de experiencia ya pasada-->
 
-                        {% elif experiencia.cupos_disponibles == 0 %}   <!--Bloquea reservas si no quedan cupos libres-->
-                            <div class="alert alert-warning">
-                                No quedan cupos disponibles
-                            </div>
+                        {% elif experiencia.cupos_disponibles == 0 %} <!--Bloquea reservas si no quedan cupos libres-->
+                            <div class="alert alert-warning">No quedan cupos disponibles</div>
 
-                        {% elif user.is_authenticated %}            <!--Muestra el formulario solo si el usuario inició sesión-->
-                            <p class="text-muted">
-                                Selecciona la cantidad de participantes para realizar tu reserva.
-                            </p>
+                        {% elif user.is_authenticated %} <!--Muestra el formulario solo si el usuario inició sesión-->
+
+                            <p class="text-muted">Selecciona la cantidad de participantes para realizar tu reserva.</p>
 
                             <form method="post">
                                 {% csrf_token %}
+
                                 <div class="mb-3">
-                                    <label for="cantidad_participantes" class="form-label">
-                                        Cantidad de participantes:
-                                    </label>
+                                    <label for="cantidad_participantes" class="form-label">Cantidad de participantes:</label>
+
                                     <input type="number" id="cantidad_participantes" name="cantidad_participantes" min="1" max="{{ experiencia.cupos_disponibles }}" class="form-control" required> <!--ingresa cantidad limitada por los cupos disponibles-->
                                 </div>
-                                <button type="submit" class="btn btn-primary w-100">
-                                    Reservar
-                                </button>
+
+                                <button type="submit" class="btn btn-primary w-100">Reservar</button>
                             </form>
 
                         {% else %} <!--Si no se ha iniciado sesion da la opcion de iniciar sesion-->
+
                             <div class="alert alert-info">
                                 <a href="{% url 'login' %}">Inicia sesión</a> para reservar esta experiencia.
                             </div>
+
                         {% endif %}
+
                     </div>
                 </div>
-            </div>
 
+            </div>
         </div>
     </article>
 </div>

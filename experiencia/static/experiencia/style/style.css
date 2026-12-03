@@ -669,3 +669,99 @@
         font-size: 25px;
     }
 }
+
+
+
+/* Pronóstico meteorológico */
+.pronostico-container {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.pronostico-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+}
+
+.pronostico-dia {
+    min-width: 110px;
+    max-width: 110px;
+    min-height: 185px;
+    padding: 12px 9px;
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+/* Día de la experiencia */
+.pronostico-dia.dia-experiencia {
+    background-color: #EAF2F8;
+    border: 2px solid #34749D;
+}
+
+.pronostico-nombre {
+    color: #6C7782;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pronostico-fecha {
+    color: #102B46;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.pronostico-icono {
+    color: #34749D;
+    font-size: 28px;
+}
+
+.pronostico-clima {
+    color: #495057;
+    font-size: 11px;
+    min-height: 30px;
+}
+
+.pronostico-temperaturas {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.pronostico-temperaturas strong {
+    color: #102B46;
+}
+
+.pronostico-temperaturas span {
+    color: #6C7782;
+}
+
+.pronostico-etiqueta {
+    color: #19466B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Barra de desplazamiento horizontal */
+.pronostico-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.pronostico-scroll::-webkit-scrollbar-thumb {
+    background-color: #B8C9D6;
+    border-radius: 10px;
+}
+
+.pronostico-scroll::-webkit-scrollbar-track {
+    background-color: #EAF2F8;
+}
