@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from .models import Categoria, Experiencia, Reserva
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
 
 from experiencia import API_control
 from rest_framework import viewsets, permissions
@@ -9,7 +10,16 @@ from .serializer import ExperienciaSerializer
 
 # Create your views here.
 def inicio_view(request): #index.html
-    return render(request, "experiencia/index.html")
+    experiencias = Experiencia.objects.filter(
+        publicada = True,
+        fecha__gt=timezone.now()
+    ).order_by("fecha")[:4] #Datos de experiencias que esten publicadas y que sean futuras, ordenadas por fecha y limitadas a 3
+
+    contexto = {
+        "experiencias": experiencias,
+    }
+
+    return render(request, "experiencia/index.html", contexto)
 
 def catalogo_view(request): 
     experiencias = Experiencia.objects.filter(publicada=True) #Datos de experiencias que esten publicadas

@@ -1,258 +1,180 @@
 
 /* ==============================
-   mmm paletas
+   css del home
 ================================= */
 
-:root {
-    --azul-marino: #102B46;
-    --azul-principal: #19466B;
-    --azul-secundario: #34749D;
-    --azul-claro: #EAF2F8;
-    --blanco: #FFFFFF;
-    --gris: #6C7782;
-    --gris-claro: #E5E9ED;
+/* banner */
+
+.home-banner {
+    min-height: 390px;
+    background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+    background-position: center;
+    background-size: cover;
+    margin-bottom: 40px;
 }
 
-
-/* ==============================
-   base:
-================================= */
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--blanco);
-    color: var(--azul-marino);
-    margin: 0;
-}
-
-
-/* ==============================
-   navbar superior (del login, ayuda, etc)
-================================= */
-
-.topbar {
-    background-color: var(--blanco);
-    border-bottom: 1px solid var(--gris-claro);
-    padding: 15px 0;
-}
-
-.brand {
+.banner-overlay {
+    min-height: 390px;
+    background-color: rgba(16, 43, 70, 0.45);
     display: flex;
     align-items: center;
-    gap: 10px;
-
-    color: var(--azul-marino);
-    text-decoration: none;
-
-    font-size: 19px;
-    letter-spacing: 1px;
 }
 
-.brand i {
-    font-size: 27px;
-    color: var(--azul-secundario);
+.banner-content {
+    color: #FFFFFF;
+    padding-top: 40px;
+    padding-bottom: 40px;
 }
 
-.brand strong {
-    font-weight: 700;
+.banner-content h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.banner-content p {
+    font-size: 1.1rem;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
 
 
-/* Opciones superiores */
+/* información */
 
-.topbar-options {
+.principal-info {
+    margin: 40px 0;
+    padding: 20px;
+}
+
+.info-agencia {
+    background-color: #FFFFFF;
+    color: #102B46;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    text-align: center;
+}
+
+.info-agencia h2 {
+    color: #19466B;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.info-agencia p {
+    color: #444444;
+    line-height: 1.7;
+}
+
+
+/* próximas experiencias */
+
+.principal-experiencias {
+    padding: 30px 0;
+    margin: 20px auto;
+}
+
+.principal-experiencias h2 {
+    color: #19466B;
+}
+
+
+/* tarjetas */
+
+.experiencia-card {
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E5E9ED;
+}
+
+.experiencia-card .card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.experiencia-imagen-vacia {
+    height: 220px;
+    background-color: #EAF2F8;
+    color: #34749D;
     display: flex;
     align-items: center;
-    gap: 25px;
+    justify-content: center;
+    font-size: 40px;
 }
 
-.topbar-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    color: var(--gris);
-    text-decoration: none;
-
-    font-size: 13px;
-    transition: color 0.2s ease;
-}
-
-.topbar-link i {
-    font-size: 17px;
-}
-
-.topbar-link:hover {
-    color: var(--azul-secundario);
-}
-
-.logout-link {
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-
-/* ==============================
-navbar principal
-================================= */
-
-.main-navbar {
-    background-color: var(--blanco);
-    border-bottom: 1px solid var(--gris-claro);
-    padding: 8px 0;
-}
-
-.main-navbar .navbar-nav {
-    gap: 45px;
-}
-
-.main-navbar .nav-link {
+.experiencia-card .card-body {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 5px;
-
-    color: var(--azul-marino);
-
-    font-size: 14px;
-    font-weight: 500;
-
-    padding: 8px 12px;
-
-    transition: color 0.2s ease;
+    padding: 20px;
 }
 
-.main-navbar .nav-link i {
-    font-size: 21px;
+.experiencia-card .card-title {
+    color: #19466B;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
-.main-navbar .nav-link:hover {
-    color: var(--azul-secundario);
+.experiencia-card .card-text {
+    color: #444444;
+    line-height: 1.6;
 }
 
-
-/* Botón menú responsive */
-
-.main-navbar .navbar-toggler {
-    border-color: var(--gris-claro);
-}
-
-.main-navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.15rem rgba(52, 116, 157, 0.25);
+.experiencia-card .card-body .btn {
+    margin-top: auto;
+    align-self: flex-start;
 }
 
 
-/* ==============================
-   CONTENIDO PRINCIPAL
-================================= */
+/* botones */
 
-main {
-    min-height: 65vh;
+.btn-primary {
+    background-color: #19466B;
+    border-color: #19466B;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #102B46;
+    border-color: #102B46;
+    color: #FFFFFF;
 }
 
 
-/* ==============================
-footer
-================================= */
-
-.main-footer {
-    background-color: var(--azul-marino);
-    color: var(--blanco);
-
-    padding: 35px 0;
-    margin-top: 50px;
-}
-
-.footer-brand {
-    color: var(--blanco);
-    text-decoration: none;
-
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.footer-brand i {
-    margin-right: 8px;
-    color: #8FC3E3;
-}
-
-.footer-description {
-    color: #C4D1DC;
-    font-size: 13px;
-    margin-top: 10px;
-    margin-bottom: 0;
-}
-
-.footer-copy {
-    color: #C4D1DC;
-    font-size: 12px;
-    margin: 0;
-}
-
-
-/* ==============================
-tamaños cokets
-================================= */
+/* responsividad */
 
 @media (max-width: 768px) {
 
-    .topbar {
-        padding: 12px 0;
+    .home-banner {
+        min-height: 340px;
     }
 
-    .brand {
-        font-size: 15px;
+    .banner-overlay {
+        min-height: 340px;
     }
 
-    .brand i {
-        font-size: 22px;
+    .banner-content h1 {
+        font-size: 2rem;
     }
 
-    .topbar-options {
-        gap: 12px;
+    .principal-info {
+        margin: 20px 0;
+        background-color: #EAF2F8 ;
     }
 
-    .topbar-link {
-        font-size: 12px;
+    .info-agencia {
+        margin-bottom: 15px;
     }
 
-    .topbar-link i {
-        font-size: 16px;
+    .principal-experiencias {
+        padding: 20px;
     }
 
-    .main-navbar .navbar-nav {
-        gap: 5px;
-        padding-top: 15px;
-    }
-
-    .main-navbar .nav-link {
-        flex-direction: row;
-        justify-content: center;
-        padding: 12px;
-    }
-
-    .main-footer {
-        text-align: center;
-    }
-
-    .footer-copy {
-        margin-top: 20px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .topbar .container {
-        flex-direction: column;
-    }
-
-    .topbar-options {
-        margin-top: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .experiencia-card .card-img-top {
+        height: 200px;
     }
 
 }
