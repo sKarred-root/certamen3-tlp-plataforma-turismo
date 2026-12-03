@@ -1,4 +1,3 @@
-
 {% extends "experiencia/base.html" %}
 {% block title %}Catálogo de Experiencias{% endblock %}
 
@@ -13,20 +12,62 @@
     </div>
 
     <!-- Categorías -->
-    <section class="categorias-section mb-5">
+    <section class="categorias-section mb-4">
 
         <h2 class="section-title">Categorías</h2>
 
         <div class="d-flex flex-wrap gap-2">
-            {% for cat in categorias %}         <!--Recorre las categorias-->
-                <span class="badge categoria-badge">
-                    {{ cat.nombre }}        <!--imprime el nombre de la categoria-->
-                </span>
-            {% empty %}         <!-- y en caso de que categoria este vacía-->
-                <p class="text-muted">No hay categorías registradas.</p>
-            {% endfor %}
+            <div>
+                <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
+                    Todos
+                </a>
+                {% for cat in categorias %}
+                <a href="{% url 'catalogo' %}?categoria={{ cat.nombre }}{% if fecha_actual %}&fecha={{ fecha_actual }}{% endif %}{% if duracion_actual %}&duracion={{ duracion_actual }}{% endif %}"
+                   class="btn btn-outline-secondary btn-sm">
+                    {{ cat.nombre }}
+                </a>
+                {% endfor %}
+            </div>
         </div>
 
+    </section>
+
+    <!-- Filtro por fecha y duración -->
+    <section class="mb-5">
+        <form method="get" action="{% url 'catalogo' %}" class="row g-2 align-items-end">
+            {% if categoria_actual %}
+                <input type="hidden" name="categoria" value="{{ categoria_actual }}">
+            {% endif %}
+
+            <div class="col-sm-6 col-md-4">
+                <label for="filtro-fecha" class="form-label mb-1">Fecha</label>
+                <input type="date"
+                       id="filtro-fecha"
+                       name="fecha"
+                       value="{{ fecha_actual }}"
+                       class="form-control form-control-sm">
+            </div>
+
+            <div class="col-sm-6 col-md-4">
+                <label for="filtro-duracion" class="form-label mb-1">Duración máxima (horas)</label>
+                <input type="number"
+                       id="filtro-duracion"
+                       name="duracion"
+                       min="1"
+                       placeholder="Ej. 4"
+                       value="{{ duracion_actual }}"
+                       class="form-control form-control-sm">
+            </div>
+
+            <div class="col-12 col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                    Filtrar
+                </button>
+                <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
+                    Limpiar
+                </a>
+            </div>
+        </form>
     </section>
 
     <!-- Experiencias -->
@@ -34,14 +75,6 @@
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="section-title mb-0">Experiencias publicadas</h2>
-            <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary btn-sm">
-                Todos
-            </a>
-            {% for cat in categorias %}
-            <a href="{% url 'catalogo' %}?categoria={{ cat.nombre }}" class="btn btn-outline-secondary btn-sm">
-                {{ cat.nombre }}
-            </a>
-            {% endfor %}
         </div>
 
         <div class="row g-4">

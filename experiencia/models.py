@@ -64,6 +64,8 @@ class Experiencia(models.Model):
     @property
     def es_futura(self):
         return self.fecha > timezone.now()
+    def es_muy_futura(self):
+        return (self.fecha - timezone.now()).days > 14
     
     #Verificar cupos disponibles
     @property

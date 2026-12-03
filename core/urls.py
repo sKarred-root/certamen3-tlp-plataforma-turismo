@@ -38,5 +38,5 @@ urlpatterns = [
     path("iniciar-sesion/", auth_views.LoginView.as_view(template_name="experiencia/login.html"),name="login",),    #Formulario de inicio de sesión usando login.html
     path("cerrar-sesion/", auth_views.LogoutView.as_view(), name="logout"),                                         #cierra la sesión activa del usuario
     
-    path("api/", include(router.urls)),                                  #API
+    path("api/", include(router.urls), name="servicio"),                                  #API
 ]

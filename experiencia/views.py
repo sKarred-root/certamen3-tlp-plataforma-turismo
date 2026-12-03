@@ -26,15 +26,51 @@ def inicio_view(request):  # index.html
     return render(request, "experiencia/index.html", contexto)
 
 
+from datetime import datetime
+from django.shortcuts import render
+from .models import Categoria, Experiencia
+
+
 def catalogo_view(request):
-    experiencias = Experiencia.objects.filter(publicada=True)
     categorias = Categoria.objects.all()
+
+    categoria_filtro = request.GET.get("categoria", "").strip()
+    fecha_filtro = request.GET.get("fecha", "").strip()
+    duracion_filtro = request.GET.get("duracion", "").strip()
+
+    experiencias = (
+        Experiencia.objects.filter(publicada=True)
+        .prefetch_related("categorias")
+        .order_by("id")
+    )
+
+    if categoria_filtro:
+        experiencias = experiencias.filter(
+            categorias__nombre__iexact=categoria_filtro
+        ).distinct()
+
+    if fecha_filtro:
+        try:
+            fecha_obj = datetime.strptime(fecha_filtro, "%Y-%m-%d").date()
+            experiencias = experiencias.filter(fecha__date=fecha_obj)
+        except ValueError:
+            pass
+
+    if duracion_filtro:
+        try:
+            horas_max = int(duracion_filtro)
+            if horas_max > 0:
+                experiencias = experiencias.filter(duracion_horas__lte=horas_max)
+        except ValueError:
+            pass
 
     contexto = {
         "experiencias": experiencias,
         "categorias": categorias,
+        "categoria_actual": categoria_filtro,
+        "fecha_actual": fecha_filtro,
+        "duracion_actual": duracion_filtro,
     }
-
     return render(request, "experiencia/catalogo.html", contexto)
 
 
